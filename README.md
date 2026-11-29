@@ -983,27 +983,27 @@ emoji — the server rejects anything off-catalog. Browse ids with
 ```bash
 pingroom rooms icons                      # browse the v3 room-icon catalog
 pingroom rooms list                       # rooms this account belongs to
-pingroom rooms get GZNFB6BZGJIH
+pingroom rooms get ABCDEF123456
 pingroom rooms create -n "Deploys" --icon bell --color "#e33122"
 pingroom rooms create -n "Status" --icon globe --color "#0391fe" --public --handle status
-pingroom rooms join GZNFB6BZGJIH
-pingroom rooms update GZNFB6BZGJIH --hide-pings true   # the apps show the room as its feed alone; false undoes it
+pingroom rooms join ABCDEF123456
+pingroom rooms update ABCDEF123456 --hide-pings true   # the apps show the room as its feed alone; false undoes it
 
-pingroom webhooks list --room GZNFB6BZGJIH
-pingroom webhooks create --room GZNFB6BZGJIH --name "CI" --action 2   # prints the secret URL once
-pingroom webhooks update <id> --room GZNFB6BZGJIH --enabled false   # true|false|1|0|yes|no, any case
-pingroom webhooks delete <id> --room GZNFB6BZGJIH
+pingroom webhooks list --room ABCDEF123456
+pingroom webhooks create --room ABCDEF123456 --name "CI" --action 2   # prints the secret URL once
+pingroom webhooks update <id> --room ABCDEF123456 --enabled false   # true|false|1|0|yes|no, any case
+pingroom webhooks delete <id> --room ABCDEF123456
 
-pingroom actions list --room GZNFB6BZGJIH                   # shows [needs location|link|file|photo|pdf] and (disabled) slots
-pingroom actions set 3 --room GZNFB6BZGJIH --label "Deploy done" --icon 🚀
-pingroom actions set 2 --room GZNFB6BZGJIH --label "Where?" --icon 📍 --input-type location
-pingroom actions set 4 --room GZNFB6BZGJIH --label "" --icon ""   # reserve the slot, disabled
-pingroom actions trigger 3 --room GZNFB6BZGJIH
+pingroom actions list --room ABCDEF123456                   # shows [needs location|link|file|photo|pdf] and (disabled) slots
+pingroom actions set 3 --room ABCDEF123456 --label "Deploy done" --icon 🚀
+pingroom actions set 2 --room ABCDEF123456 --label "Where?" --icon 📍 --input-type location
+pingroom actions set 4 --room ABCDEF123456 --label "" --icon ""   # reserve the slot, disabled
+pingroom actions trigger 3 --room ABCDEF123456
 # A slot with an input type needs its detail or the press is refused (nothing is sent):
-pingroom actions trigger 2 --room GZNFB6BZGJIH --location "25.2048,55.2708" --location-label "Dubai Mall"
-pingroom actions trigger 2 --room GZNFB6BZGJIH --url https://ci.example.com/run/42
-pingroom actions trigger 2 --room GZNFB6BZGJIH --attach report.pdf          # file / photo / pdf (Pro)
-pingroom actions layout --room GZNFB6BZGJIH --page-order 1,3   # keep pages 1 and 3, delete the rest (owner on Pro)
+pingroom actions trigger 2 --room ABCDEF123456 --location "25.2048,55.2708" --location-label "Dubai Mall"
+pingroom actions trigger 2 --room ABCDEF123456 --url https://ci.example.com/run/42
+pingroom actions trigger 2 --room ABCDEF123456 --attach report.pdf          # file / photo / pdf (Pro)
+pingroom actions layout --room ABCDEF123456 --page-order 1,3   # keep pages 1 and 3, delete the rest (owner on Pro)
 pingroom rooms create -n "Meetup" --icon globe --color "#0391fe" --public --handle meetup \
   --location "25.2048,55.2708" --location-name "Dubai Mall"    # listed in nearby discovery
 
@@ -1056,15 +1056,15 @@ value 12400. **Setting one sends no Ping and no push**, so it suits a number tha
 changes often. A room holds at most 8.
 
 ```bash
-pingroom metric set GZNFB6BZGJIH mrr 12400 --label MRR --format currency --unit USD
-pingroom metric set GZNFB6BZGJIH mrr 12650                  # keeps the label, format and unit
-pingroom metric set GZNFB6BZGJIH open-tickets 12            # a new metric: format number, label open-tickets
-pingroom metric set GZNFB6BZGJIH latency 240 --format unit --unit ms
-pingroom metric set GZNFB6BZGJIH uptime 99.95 --format percent
-pingroom metric set GZNFB6BZGJIH status "All clear" --label Status   # text (<= 24 chars)
-pingroom metric set GZNFB6BZGJIH delta -3.5                 # a negative number is a value, not a flag
-pingroom metric list GZNFB6BZGJIH                           # key, label, value, when the value last changed
-pingroom metric delete GZNFB6BZGJIH mrr
+pingroom metric set ABCDEF123456 mrr 12400 --label MRR --format currency --unit USD
+pingroom metric set ABCDEF123456 mrr 12650                  # keeps the label, format and unit
+pingroom metric set ABCDEF123456 open-tickets 12            # a new metric: format number, label open-tickets
+pingroom metric set ABCDEF123456 latency 240 --format unit --unit ms
+pingroom metric set ABCDEF123456 uptime 99.95 --format percent
+pingroom metric set ABCDEF123456 status "All clear" --label Status   # text (<= 24 chars)
+pingroom metric set ABCDEF123456 delta -3.5                 # a negative number is a value, not a flag
+pingroom metric list ABCDEF123456                           # key, label, value, when the value last changed
+pingroom metric delete ABCDEF123456 mrr
 
 # Through a room's incoming webhook: its URL names the room and carries its own
 # secret, so there is no token and no room argument (and no webhook cooldown).
