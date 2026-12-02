@@ -388,6 +388,9 @@ Fetch a single room by its invite code, including members and quick actions (eac
 ## create_room  [–]
 
 Create a new room owned by the authenticated account. Free accounts may own up to five rooms.
+The room starts with its Pings hidden (`hide_pings: true`): the apps show it as its feed alone,
+with no Custom Ping or Live update button, until its first Quick Ping is set with
+`update_quick_actions`, which shows them. `update_room_settings` shows or hides them either way.
 
   - `name` (string) **(required)** — ≤24 chars. Room display name.
   - `icon` (string) **(required)**. A v3 room-icon catalog id, e.g. "bell". Call list_room_icons to discover the valid ids. Emoji is rejected with a 422.
@@ -396,6 +399,8 @@ Create a new room owned by the authenticated account. Free accounts may own up t
 ## create_public_room  [–]
 
 Create a publicly discoverable room with a unique @handle. Counts toward the free-plan five-room cap.
+Like `create_room`, the room starts with its Pings hidden (`hide_pings: true`) until its first
+Quick Ping is set. Returns `hide_pings` with the room.
 
   - `name` (string) **(required)** — ≤24 chars. Room display name.
   - `icon` (string) **(required)**. A v3 room-icon catalog id, e.g. "bell". Call list_room_icons to discover the valid ids. Emoji is rejected with a 422.
@@ -482,7 +487,8 @@ change. `hide_pings: true` makes the apps show the room as its feed alone, with 
 Quick Pings, no Custom Ping and no Live update button; for a room people only read,
 such as a status or metrics feed. It hides the controls and refuses no send: Pings
 sent through the API, webhooks and triggers arrive as before. `false` shows them
-again. A change sends a background room refresh to room members' devices. Returns
+again. A room an agent creates starts with `hide_pings: true`, and its first Quick Ping
+turns it off. A change sends a background room refresh to room members' devices. Returns
 `{invite_code, hide_pings}`; rooms carry `hide_pings` on `list_rooms` and `get_room`.
 
   - `invite_code` (string) **(required)**. Room invite code.
@@ -659,7 +665,7 @@ Change the account's own notification settings for one room; only the fields you
 
 ## update_quick_action  [DI]
 
-Configure a numbered quick-action slot for a room the account owns. Sends a background room refresh to room members' devices.
+Configure a numbered quick-action slot for a room the account owns. Sends a background room refresh to room members' devices. On a room whose Pings are hidden and that has no Quick Ping set yet, as a room an agent creates starts, the first one set also shows the Pings (`hide_pings` becomes `false`); a room hidden while it already had Quick Pings stays hidden.
 
   - `invite_code` (string) **(required)**. Room invite code.
   - `action_number` (integer) **(required)** — 1–16. Quick-action slot number (1–16). Slots 5–16 require the room owner to have Pro.
@@ -671,7 +677,7 @@ Configure a numbered quick-action slot for a room the account owns. Sends a back
 
 ## update_quick_actions  [DI]
 
-Configure several of a room's quick-action slots in one call. Prefer this over repeated `update_quick_action`: each single-slot write wakes room members' devices with its own background refresh, so setting up four Pings one at a time spends four of a finite daily push budget on one operation. Slots you do not list are left exactly as they are, so this is also the right tool for editing a single Ping — nothing here deletes an action. Returns the room's full ordered action set.
+Configure several of a room's quick-action slots in one call. Prefer this over repeated `update_quick_action`: each single-slot write wakes room members' devices with its own background refresh, so setting up four Pings one at a time spends four of a finite daily push budget on one operation. Slots you do not list are left exactly as they are, so this is also the right tool for editing a single Ping — nothing here deletes an action. Returns the room's full ordered action set. Like `update_quick_action`, the first Quick Ping set on a room whose Pings are hidden shows them.
 
   - `invite_code` (string) **(required)**. Room invite code.
   - `actions` (array) **(required)** — 1–16 items. Add new pages as complete groups of four in order (5–8, 9–12, 13–16); the room owner needs Pro. The slots to write. Each `action_number` must appear at most once. Slots omitted here keep their current configuration — nothing in this tool deletes an action. Each item takes:

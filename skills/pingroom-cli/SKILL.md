@@ -356,7 +356,7 @@ opposite: it takes an emoji.
 ```bash
 pingroom rooms icons                                  # browse the icon catalog
 pingroom rooms list|get <code>
-pingroom rooms create -n "Deploys" --icon bell --color "#e33122"
+pingroom rooms create -n "Deploys" --icon bell --color "#e33122"   # starts with its Pings hidden until its first Quick Ping is set
 pingroom rooms create -n "Status" --icon globe --color "#0391fe" --public --handle status
 pingroom rooms create -n "Meetup" --icon globe --color "#0391fe" --public --handle meetup \
   --location "25.2048,55.2708" --location-name "Dubai Mall"   # listed in nearby discovery
