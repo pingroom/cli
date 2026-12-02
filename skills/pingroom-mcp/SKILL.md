@@ -386,11 +386,13 @@ For work longer than ~30 seconds, run a live card instead of spamming pings:
    screen. One stream per correlation_id, ever — a finished id cannot restart.
 4. Free accounts get a daily budget of *new* streams; updates and the final
    ping are free. Don't burn streams on trivial work.
-5. **Only the room owner can publish a live stream to a room.** In a room the
-   account doesn't own, `live_status` returns `forbidden` — don't retry and
-   don't improvise a burst of regular pings as a substitute (that's noise
-   nobody asked for). Pick a room the account owns, or tell the user the
-   constraint and send ONE ordinary ping when the work finishes.
+5. **A live stream may run where the account may send a Ping.** The room
+   owner always; anyone else only in a standard private room, as an admin or,
+   when the room lets everyone send, as any member. Public and personal rooms
+   are the owner's alone. Elsewhere `live_status` returns `forbidden` — don't
+   retry and don't improvise a burst of regular pings as a substitute (that's
+   noise nobody asked for). Pick a room where the account may send, or tell the
+   user the constraint and send ONE ordinary ping when the work finishes.
 
 `get_live_status { invite_code, correlation_id }` reads the current frame.
 

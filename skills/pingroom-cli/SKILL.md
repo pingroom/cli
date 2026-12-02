@@ -324,9 +324,11 @@ correlation id; **always end
 the stream** even on error paths — trap it:
 `trap 'pingroom live end --room CODE -c "$CID" --failed' ERR`.
 New streams are budgeted on free accounts; updates and the final ping are
-free. **Live streams are owner-only per room** — in a room the account doesn't
-own, `live` fails with `forbidden`; use a room you own or send one plain ping
-at the end instead.
+free. **A live stream may run where the account may send a Ping**: the room
+owner always; anyone else only in a standard private room, as an admin or,
+when the room lets everyone send, as any member (public and personal rooms are
+the owner's alone). Elsewhere `live` fails with `forbidden`; use a room where
+you may send or send one plain ping at the end instead.
 
 ## Hearing back / streaming
 
