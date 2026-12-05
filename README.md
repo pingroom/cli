@@ -145,7 +145,7 @@ For containers and daemons, use [headless pairing](#headless-pairing-daemons-con
 | Keep a number in a room for a widget | `metric list`, `set`, `delete` | [Room metrics](#room-metrics-pingroom-metric) |
 | Connect or change settings | `pingroom`, `pair`, `reconnect`, `activate`, `config`, `logout` | [Connecting](#connecting) |
 | Set up an agent | `skills`, `mcp`, `hook` | [Skills](#agent-skills) · [MCP](#mcp-client-setup) · [Hooks](#claude-code-integration-get-pinged-by-your-agent) |
-| Maintain the CLI | `update`, `redeem` | [Updates](#update-the-cli) · [Gift codes](#redeem-a-gift-or-promotional-code) |
+| Maintain the CLI | `update`, `redeem`, `pro` | [Updates](#update-the-cli) · [Gift codes](#redeem-a-gift-or-promotional-code) · [Pro payment link](#get-a-payment-link-for-pingroom-pro) |
 
 `pingroom --help` lists the commands on one screen. `pingroom <command> --help`
 (or `pingroom help <command>`) prints one command's options, `pingroom help
@@ -1542,6 +1542,31 @@ history. The JSON receipt contains the code kind, reward, and resulting Pro
 expiry; the code itself is omitted. Redemption consumes the code. A failed
 request exits 1; invalid input exits 2. The CLI never retries automatically, so
 check your account plan before retrying after an interrupted response.
+
+## Get a payment link for PingRoom Pro
+
+Print a Stripe payment link that starts PingRoom Pro for the human account
+that connected the CLI:
+
+```bash
+pingroom pro --yearly
+pingroom pro --monthly --json
+```
+
+The command charges nothing. Whoever opens the link and pays starts the
+subscription, and it belongs to the connected account, so an agent can hand
+the link to its human or pay on the page with a payment method the human
+authorised. The link works for 24 hours, and running the command again prints
+the same link while it is open. Pro starts within seconds of the payment.
+
+The link goes to stdout and the note to stderr, so
+`pingroom pro --yearly | pbcopy` copies the link alone. `--json` prints
+`{url, interval, price, currency, expires_at, is_pro}`. `--user <id>` refuses
+the link unless the connected account has that public User ID. The command
+uses the paired credential, `PINGROOM_TOKEN`, or `--token`, and needs the
+`pingroom:account:write` scope, which full-access connections include. It
+exits 1 when no link can be made (the account already pays for Pro on the web,
+has no email address yet, or web payments are off) and 2 on invalid input.
 
 ## Update the CLI
 

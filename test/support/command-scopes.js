@@ -40,6 +40,7 @@ export const COMMAND_SCOPES = {
   metric: ['pingroom:metrics:read', 'pingroom:metrics:write'],
   attachment: ['pingroom:notifications:read', 'pingroom:attachments:write'],
   redeem: ['pingroom:codes:redeem'],
+  pro: ['pingroom:account:write'],
   // Local-only: no agent-authenticated route, so nothing to request.
   mcp: [],
   skills: [],

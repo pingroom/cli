@@ -1,6 +1,6 @@
 # PingRoom MCP — complete tool reference
 
-Matches the public server registry in source (81 tools). To fetch the live
+Matches the public server registry in source (82 tools). To fetch the live
 catalog, POST `{"jsonrpc":"2.0","id":1,"method":"tools/list"}` to
 https://api.pingroom.io/api/agent/mcp. Every tool call is `tools/call`; in Claude Code the tools
 surface as `mcp__pingroom__<name>` when the server was added directly, or as
@@ -800,6 +800,14 @@ Change the human's personal room: name, @handle, bio, whether it is discoverable
     - `sound` (string). Canonical sound id, e.g. "ting". Omit for the default.
     - `requires_ack` (boolean). Whether the Ping stays open until acknowledged.
     - `input_type` (string: `none` | `location` | `link` | `file` | `photo` | `pdf`). Detail every press of this action must carry: none (default), location (data.location), link (data.url), file (any attachment), photo (jpg/png attachment) or pdf (pdf attachment). A press without it is a 422 quick_action_input_required.
+
+
+## create_payment_link  [I]
+
+Get a Stripe payment link that starts PingRoom Pro for the human this agent is connected to. Choose interval: monthly or yearly. Answers with url (a hosted Stripe Checkout page), price, currency, expires_at (the link works for 24 hours) and is_pro as it is now. Nothing is charged by this call: whoever opens the url and pays starts the subscription, and it always belongs to the connected human. Give the url to the human (for example as a link on a Ping) or, if you hold a payment method they authorised for this, pay on the page yourself. Pro starts within seconds of payment: confirm with get_profile (is_pro). Asking again returns the same link while it is open. Errors: already_subscribed (they already pay for Pro on the web), payment_update_required (their last payment failed: they fix the card in the web app's billing page), email_required (their account has no email yet), stripe_unavailable.
+
+  - `interval` (string: `monthly` | `yearly`) **(required)**. Billing interval of the subscription.
+  - `user_id` (string). Optional check: the public User ID you believe you are buying for (connection_info owner.id). A link is refused with user_mismatch when it is not the connected human.
 
 
 For everyone confirmations, notification reads and `wait_for_ack` preserve

@@ -26,7 +26,7 @@ import {
   parseActionsArgs, parseApprovalArgs, parseArgs, parseAttachmentArgs, parseBotArgs, parseCancelArgs,
   parseConfigArgs, parseConnectArgs, parseHandoffArgs, parseHandoffsArgs, parseHookArgs, parseListArgs,
   parseListenArgs, parseLiveArgs, parseLogoutArgs, parsePairArgs, parseQArgs, parseReconnectArgs,
-  parseMetricArgs, parseRedeemArgs, parseRoomsArgs, parseRunArgs, parseSkillsArgs, parseUpdateArgs, parseWatchArgs,
+  parseMetricArgs, parseProArgs, parseRedeemArgs, parseRoomsArgs, parseRunArgs, parseSkillsArgs, parseUpdateArgs, parseWatchArgs,
   parseWebhooksArgs,
 } from '../lib/parser.js';
 import { actions, approval, attachment, rooms, webhooks } from '../lib/commands/manage.js';
@@ -43,6 +43,7 @@ import { mcp } from '../lib/commands/mcp.js';
 import { skills } from '../lib/commands/skills.js';
 import { update } from '../lib/commands/update.js';
 import { redeem } from '../lib/commands/redeem.js';
+import { pro } from '../lib/commands/pro.js';
 import { activateStoredInbox, bare, pair, reconnect } from '../lib/commands/connect.js';
 import { config, logout } from '../lib/commands/config.js';
 
@@ -64,6 +65,7 @@ const COMMANDS = {
   update: (rest) => update(parseUpdateArgs(rest)),
   upgrade: (rest) => update(parseUpdateArgs(rest)),
   redeem: (rest) => redeem(parseRedeemArgs(rest)),
+  pro: (rest) => pro(parseProArgs(rest)),
   activate: (rest) => activateStoredInbox(parseQArgs(rest)),
   live: (rest) => live(parseLiveArgs(rest)),
   rooms: (rest) => rooms(parseRoomsArgs(rest)),
@@ -82,7 +84,7 @@ const COMMANDS = {
 // API commands resume previously authorized cleanup using its saved origin.
 const RECOVERY_COMMANDS = new Set([
   'ping', 'ask', 'watch', 'await', 'cancel', 'list', 'handoff', 'handoffs',
-  'listen', 'redeem', 'activate', 'live', 'rooms', 'webhooks', 'actions', 'metric',
+  'listen', 'redeem', 'pro', 'activate', 'live', 'rooms', 'webhooks', 'actions', 'metric',
   'approval', 'attachment', 'bot', 'pair', 'reconnect',
 ]);
 

@@ -110,6 +110,26 @@ Invalid, expired, or previously used codes fail. On `insufficient_scope`,
 reconnect the credential to authorize code redemption; `pingroom:full` includes
 `pingroom:codes:redeem`. Do not retry a rejected code in a loop.
 
+## Get a payment link for PingRoom Pro
+
+```bash
+pingroom pro --yearly
+pingroom pro --monthly --json
+```
+
+Requires a CLI newer than 0.19.0. Prints a Stripe payment link that starts
+PingRoom Pro for the human who authorized the current connection. The command
+charges nothing: whoever opens the link and pays starts the subscription, and
+it always belongs to the connected account. Run it only when that person asks
+for Pro, then give them the link (stdout carries the link alone; `--json`
+adds `price`, `currency`, `expires_at` and `is_pro`). Pay on the page yourself
+only with a payment method they authorised for this. The link works for 24
+hours and running the command again prints the same one. Pro starts within
+seconds of the payment. Exit 1 means no link: the account already pays for Pro
+on the web, has no email address yet, or web payments are off. On
+`insufficient_scope`, reconnect; `pingroom:full` includes
+`pingroom:account:write`.
+
 ## Sending pings
 
 ```bash
