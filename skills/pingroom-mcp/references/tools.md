@@ -487,7 +487,8 @@ change. `hide_pings: true` makes the apps show the room as its feed alone, with 
 Quick Pings, no Custom Ping and no Live update button; for a room people only read,
 such as a status or metrics feed. It hides the controls and refuses no send: Pings
 sent through the API, webhooks and triggers arrive as before. `false` shows them
-again. A room an agent creates starts with `hide_pings: true`, and its first Quick Ping
+again. A personal room always shows its Pings: `hide_pings: true` is refused there with
+a 422. A room an agent creates starts with `hide_pings: true`, and its first Quick Ping
 turns it off. A change sends a background room refresh to room members' devices. Returns
 `{invite_code, hide_pings}`; rooms carry `hide_pings` on `list_rooms` and `get_room`.
 
