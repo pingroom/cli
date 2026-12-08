@@ -79,6 +79,15 @@ test('pro prints the link alone on stdout and the note on stderr', async (t) => 
   }]);
 });
 
+test('pro prints a link on stripe.com or one of its subdomains', async (t) => {
+  for (const url of ['https://checkout.stripe.com/c/pay/cs_test_a1B2', 'https://buy.stripe.com/test_abc123']) {
+    const { baseUrl } = await serverFor(t, (_req, res) => respond(res, { ...LINK, url }));
+    const result = await run(['--yearly'], auth(baseUrl));
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(result.stdout, `${url}\n`);
+  }
+});
+
 test('pro --json prints the link fields and sends --user as user_id', async (t) => {
   const { baseUrl, requests } = await serverFor(t, (_req, res) => respond(res, { ...LINK, interval: 'monthly', price: '$9.99', extra: 'dropped' }));
   const result = await run(['--monthly', '--user', 'u_7Hq2', '--json'], auth(baseUrl));
@@ -121,6 +130,8 @@ test('pro never prints a link that is not a Stripe page or is for the other plan
     { ...LINK, url: 'https://example.com/pay' },
     { ...LINK, url: 'http://checkout.stripe.com/c/pay/cs_test' },
     { ...LINK, url: 'https://checkout.stripe.com.evil.example/c/pay' },
+    { ...LINK, url: 'https://evilstripe.com/pay' },
+    { ...LINK, url: 'https://notstripe.com/c/pay/cs_test' },
     { ...LINK, interval: 'monthly' },
     {},
   ]) {
