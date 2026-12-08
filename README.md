@@ -250,7 +250,7 @@ pingroom ping [options]
       --attach <path>    Attach a file; repeat for up to 4 (requires --token)
       --correlation-id <id>  Opaque id echoed on every read of the ping (<= 255 chars)
       --reply-to <id>    Opaque id of what the ping answers (<= 255 chars)
-      --action-icon <e>  Emoji or icon id shown beside the ping (agent token only)
+      --action-icon <e>  Emoji shown beside the ping (agent token only)
       --tag <tag>        Label the ping (lowercase letters, digits, - and _);
                          repeat for up to 10
       --replace <id>     Edit a ping you already sent (agent token only):
